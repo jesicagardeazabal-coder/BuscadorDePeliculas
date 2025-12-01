@@ -8,7 +8,7 @@ import MovieDetails from './components/MovieDetails.vue'
 import GenreFilter from './components/GenreFilter.vue'
 import CertificationFilter from './components/CertificationFilter.vue'
 
-const API_KEY = 'AQUÍ_TU_ACCESS_TOKEN_TMDB'
+const API_KEY = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2NzVmNDNlZDRiYTBhY2EwOGI0NjA4Njc3NzdmZGI0MyIsIm5iZiI6MTc2NDEwMzIyOC4wNzYsInN1YiI6IjY5MjYxNDNjMDEyMWU0YmNiNTI0ODc5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ._2lS_gG0mjGqe2nlrWdYKW_-2UssEWpA-Q7uv-ELZf4'
 const movies = ref([])
 const selectedMovie = ref(null)
 const favorites = ref(JSON.parse(localStorage.getItem('favorites') || '[]'))
@@ -103,8 +103,7 @@ fetchPopular()
     <SearchBar :onSearch="searchMovies" />
     <GenreFilter :apiKey="API_KEY" @filter="filterByGenre" />
     <CertificationFilter :apiKey="API_KEY" @filter="filterByCertification" />
-    <MovieList :apiKey="API_KEY" v-if="!genre" @select="selectMovie" v-show="!selectedMovie" />
-    <div v-else>
+    <div v-if="!selectedMovie">
       <div class="movies">
         <div v-for="movie in movies" :key="movie.id" class="movie-card" @click="selectMovie(movie)">
           <img :src="'https://image.tmdb.org/t/p/w200' + movie.poster_path" alt="Poster" />
